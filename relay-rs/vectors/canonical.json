@@ -1,0 +1,66 @@
+[
+ {
+  "input": "{\"b\":1,\"a\":2}",
+  "expected": "{\"a\":2,\"b\":1}"
+ },
+ {
+  "input": "{\"z\":[1,2],\"a\":{\"b\":true,\"c\":null}}",
+  "expected": "{\"a\":{\"b\":true,\"c\":null},\"z\":[1,2]}"
+ },
+ {
+  "input": "{\"title\":\"ünïcode ✓\",\"note\":\"🎬 视频\",\"empty\":\"\"}",
+  "expected": "{\"empty\":\"\",\"note\":\"🎬 视频\",\"title\":\"ünïcode ✓\"}"
+ },
+ {
+  "input": "{\"s\":\"a\\\"b\\\\c\\n\\t d\\u0001\"}",
+  "expected": "{\"s\":\"a\\\"b\\\\c\\n\\t d\\u0001\"}"
+ },
+ {
+  "input": "{\"sep\":\"line sep end\"}",
+  "expected": "{\"sep\":\"line sep end\"}"
+ },
+ {
+  "input": "{\"n\":[0,1000,9007199254740991,-42,1.5,0.1,12.75,3600.5]}",
+  "expected": "{\"n\":[0,1000,9007199254740991,-42,1.5,0.1,12.75,3600.5]}"
+ },
+ {
+  "input": "{\"negzero\":-0}",
+  "expected": "{\"negzero\":0}"
+ },
+ {
+  "input": "{\"nested\":{\"deep\":{\"deeper\":{\"x\":true}},\"arr\":[[],{},[1,[2,[3]]]]}}",
+  "expected": "{\"nested\":{\"arr\":[[],{},[1,[2,[3]]]],\"deep\":{\"deeper\":{\"x\":true}}}}"
+ },
+ {
+  "input": "{\"empty_obj\":{},\"empty_arr\":[]}",
+  "expected": "{\"empty_arr\":[],\"empty_obj\":{}}"
+ },
+ {
+  "input": "null",
+  "expected": "null"
+ },
+ {
+  "input": "true",
+  "expected": "true"
+ },
+ {
+  "input": "\"bare string\"",
+  "expected": "\"bare string\""
+ },
+ {
+  "input": "42",
+  "expected": "42"
+ },
+ {
+  "input": "{\"hash\":\"0123456789abcdef\",\"type\":\"group\",\"title\":\"Browser Test Video\",\"videoId\":\"dQw4w9WgXcQ\",\"segments\":[{\"start\":0,\"end\":30,\"name\":\"intro\"},{\"start\":30.5,\"end\":90,\"name\":\"main ✓\"}],\"author\":\"a2817e8c00e30792\",\"createdTs\":1700000000000,\"updatedTs\":1700000001234}",
+  "expected": "{\"author\":\"a2817e8c00e30792\",\"createdTs\":1700000000000,\"hash\":\"0123456789abcdef\",\"segments\":[{\"end\":30,\"name\":\"intro\",\"start\":0},{\"end\":90,\"name\":\"main ✓\",\"start\":30.5}],\"title\":\"Browser Test Video\",\"type\":\"group\",\"updatedTs\":1700000001234,\"videoId\":\"dQw4w9WgXcQ\"}"
+ },
+ {
+  "input": "{\"hash\":\"fedcba9876543210\",\"type\":\"story\",\"title\":\"A story\",\"items\":[{\"videoId\":\"dQw4w9WgXcQ\",\"start\":0,\"end\":30,\"label\":\"clip\",\"from\":{\"hash\":\"0123456789abcdef\",\"title\":\"Browser Test Video\"}}],\"author\":\"a2817e8c00e30792\",\"createdTs\":5,\"updatedTs\":6}",
+  "expected": "{\"author\":\"a2817e8c00e30792\",\"createdTs\":5,\"hash\":\"fedcba9876543210\",\"items\":[{\"end\":30,\"from\":{\"hash\":\"0123456789abcdef\",\"title\":\"Browser Test Video\"},\"label\":\"clip\",\"start\":0,\"videoId\":\"dQw4w9WgXcQ\"}],\"title\":\"A story\",\"type\":\"story\",\"updatedTs\":6}"
+ },
+ {
+  "input": "{\"hash\":\"ab12cd34ef56ab12\",\"type\":\"tombstone\",\"author\":\"a2817e8c00e30792\",\"createdTs\":9,\"updatedTs\":9}",
+  "expected": "{\"author\":\"a2817e8c00e30792\",\"createdTs\":9,\"hash\":\"ab12cd34ef56ab12\",\"type\":\"tombstone\",\"updatedTs\":9}"
+ }
+]

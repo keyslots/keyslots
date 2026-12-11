@@ -1,0 +1,48 @@
+{
+ "valid": [
+  {
+   "name": "rfc8032-test-2",
+   "pub": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+   "message": "72",
+   "signature": "92a009a9f0d4cab8720e820b5f642540a2b27b5416503f8fb3762223ebdb69da085ac1e43e15996e458f3613d0f11d8c387b2eaeb4302aeeb00d291612bb0c00"
+  },
+  {
+   "name": "generated-6bc8ad2e",
+   "pub": "79b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad049664",
+   "message": "6bc8ad2e49c8d580ad85bfe7e534b2f5c226b4665357b67cf0aa6a60e42ebb81",
+   "signature": "ac0b3979421bbfc34a4ec4ef683cbd83cf20c23fdccdf3594479e2f65b50c9d79bafff7faddf90ddc131058751fd45086e965b7a6ebfe945aed79deb0a7c7b06"
+  },
+  {
+   "name": "generated-7c2b1fff",
+   "pub": "79b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad049664",
+   "message": "7c2b1fffbd133aff7c71f1ce030be218756539ba4f8d4e2a9a7af2e28b4d3c49",
+   "signature": "2f69acb261e77749acd854543eda6434fd419f780e4060c994e0b21847f3aed0603df92f0bd11582b5d4c424a9170a645056ed039b2166af918839410bbe5207"
+  },
+  {
+   "name": "generated-00000000",
+   "pub": "79b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad049664",
+   "message": "0000000000000000000000000000000000000000000000000000000000000000",
+   "signature": "3764f3fbfb9bc069dd89881b104bdfaafcfea817deb654b0fcac1337f571ce7654300dfcaf08c497383578060be222bf16ab530aa378f0d13627ac0bee60c70c"
+  }
+ ],
+ "invalid": [
+  {
+   "name": "corrupted-signature",
+   "pub": "79b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad049664",
+   "message": "6bc8ad2e49c8d580ad85bfe7e534b2f5c226b4665357b67cf0aa6a60e42ebb81",
+   "signature": "ac0b3979421bbfc34a4ec4ef683cbd83cf20c23fdccdf3594479e2f65b50c9d79bafff7faddf90ddc131058751fd45086e965b7a6ebfe945aed79deb0a7c7b00"
+  },
+  {
+   "name": "corrupted-message",
+   "pub": "79b5562e8fe654f94078b112e8a98ba7901f853ae695bed7e0e3910bad049664",
+   "message": "6bc8ad2e49c8d580ad85bfe7e534b2f5c226b4665357b67cf0aa6a60e42ebb00",
+   "signature": "ac0b3979421bbfc34a4ec4ef683cbd83cf20c23fdccdf3594479e2f65b50c9d79bafff7faddf90ddc131058751fd45086e965b7a6ebfe945aed79deb0a7c7b06"
+  },
+  {
+   "name": "wrong-key",
+   "pub": "76a1592044a6e4f511265bca73a604d90b0529d1df602be30a19a9257660d1f5",
+   "message": "7c2b1fffbd133aff7c71f1ce030be218756539ba4f8d4e2a9a7af2e28b4d3c49",
+   "signature": "2f69acb261e77749acd854543eda6434fd419f780e4060c994e0b21847f3aed0603df92f0bd11582b5d4c424a9170a645056ed039b2166af918839410bbe5207"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+[
+ {
+  "record": "{\"type\":\"group\",\"title\":\"Secret Video Title\",\"videoId\":\"dQw4w9WgXcQ\",\"segments\":[{\"start\":0,\"end\":30,\"name\":\"intro\"},{\"start\":30,\"end\":90,\"name\":\"main\"}],\"author\":\"a2817e8c00e30792\",\"createdTs\":1000,\"updatedTs\":1000,\"v\":1,\"hash\":\"32325edbe14f105cd7ed2664069c5f96\"}",
+  "hash": "32325edbe14f105cd7ed2664069c5f96",
+  "digest": "6bc8ad2e49c8d580ad85bfe7e534b2f5c226b4665357b67cf0aa6a60e42ebb81"
+ },
+ {
+  "record": "{\"type\":\"story\",\"title\":\"ünïcode story ✓\",\"items\":[{\"videoId\":\"abc\",\"start\":1.5,\"end\":2.5,\"label\":\"x\"}],\"author\":\"b3928f9d11f418a3\",\"createdTs\":2000,\"updatedTs\":2001,\"v\":1,\"hash\":\"448ee3b2a684a2b9509995cac32c49b3\"}",
+  "hash": "448ee3b2a684a2b9509995cac32c49b3",
+  "digest": "7c2b1fffbd133aff7c71f1ce030be218756539ba4f8d4e2a9a7af2e28b4d3c49"
+ }
+]

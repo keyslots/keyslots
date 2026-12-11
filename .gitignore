@@ -1,0 +1,12 @@
+node_modules/
+dist/
+target/
+data/
+*.log
+*.ylog
+.stamp
+overlay/
+conf.env
+donate.json
+.DS_Store
+*.swp

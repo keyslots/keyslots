@@ -1,0 +1,26 @@
+
+[package]
+name = "keyslots-relay"
+version = "0.1.0"
+edition = "2021"
+description = "Validating star relay for keyslots (second implementation, protocol-compatible with the Node relay)"
+license = "MPL-2.0"
+
+[dependencies]
+yrs = "0.18"
+tokio = { version = "1", features = ["net", "io-util", "macros", "rt-multi-thread", "time", "sync"] }
+tokio-tungstenite = "0.24"
+futures-util = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+pbkdf2 = { version = "0.12", features = ["hmac"] }
+aes-gcm = "0.10"
+ed25519-dalek = "2"
+fips205 = { version = "0.5", default-features = false, features = ["slh-dsa-sha2-128f"] }
+hex = "0.4"
+base64 = "0.22"
+rand = "0.8"
+
+[profile.release]
+opt-level = 2

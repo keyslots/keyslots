@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-8rSWrFwQqj9ToYrhwITpGtY0VOKszjdBoW/Jb2TynVc=' https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.paypalobjects.com https://i.ytimg.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' ws: wss:; object-src 'none'; base-uri 'self'; form-action 'self' https://www.paypal.com https://www.sandbox.paypal.com">
+  <title>KeySlots</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+  <link href="./vendor/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #000; }
+    body.has-key { color: #d5dae3; --bs-secondary-color: #cfd6e4; }
+    .navbar { background: #000; border-bottom: 1px solid #222; }
+    .navbar-brand { font-size: 1.35rem; }
+    .navbar .dropdown-menu {
+      background: #14171f; border: 1px solid #2a3040;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .55);
+    }
+    .navbar .dropdown-header { color: #8c96ab; }
+    .navbar .dropdown-divider { border-top-color: #262c3a; }
+    .navbar .dropdown-item { color: #e2e6ef; }
+    .navbar .dropdown-item:hover, .navbar .dropdown-item:focus { background: #222838; color: #fff; }
+    .navbar .dropdown-item.text-danger { color: #ff808b !important; }
+    .navbar .dropdown-item.text-danger:hover { background: rgba(220, 53, 69, .16); color: #ff9aa3 !important; }
+    .navbar .dropdown-item .text-muted { color: #8c96ab !important; }
+    .modal-content {
+      background: #14171f; color: #e2e6ef; border: 1px solid #2a3040; border-radius: 10px;
+    }
+    .modal-header { border-bottom-color: #262c3a; }
+    .modal-footer { border-top-color: #262c3a; }
+    .modal-content .btn-close { filter: invert(1) grayscale(100%) brightness(200%); }
+    .modal-content .text-muted { color: #9aa3b5 !important; }
+    .modal-content .form-control { background: #0d0f14; border-color: #333a47; color: #e8ecf3; }
+    .modal-content .form-control::placeholder { color: #8c96ab; }
+    .modal-content .form-control:focus {
+      background: #0d0f14; border-color: #7c3aed; color: #fff;
+      box-shadow: 0 0 0 .2rem rgba(124, 58, 237, .25);
+    }
+    .modal-content code { color: #c4b5fd; }
+    .link-break { overflow-wrap: anywhere; word-break: break-word; }
+    #nav .container, #statusbar, #view-library { max-width: 960px; }
+    #mission-modal .modal-dialog { max-width: 540px; }
+    #mission-modal .modal-body { font-size: 0.94rem; line-height: 1.65; color: #d5dae3; padding: 1.25rem 1.5rem; }
+    #mission-modal .modal-body p { margin-bottom: 0.85rem; }
+    #mission-modal .modal-body p:last-child { margin-bottom: 0; }
+    #phrase-text {
+      font-size: 1.05rem; background: #0d0f14; color: #e8ecf3; border: 1px solid #262c3a;
+      border-radius: 8px; padding: 14px 16px; line-height: 2; word-spacing: .35em; user-select: all;
+    }
+    .navbar .nav-link, .navbar .btn-outline-light { color: #cfd6e4; }
+    .navbar .nav-link:hover, .navbar .btn-outline-light:hover { color: #fff; }
+    .btn-purple, .bg-purple { background: #7c3aed !important; color: #fff; }
+    .btn-purple:hover { background: #6d28d9 !important; }
+    .badge.bg-purple { background: #7c3aed !important; }
+    .net-status { min-height: 1.25rem; padding: 0.375rem 0.75rem; margin-bottom: 0.25rem; }
+    .net-status.alert { padding: 0.375rem 0.75rem; }
+    #relays-status { min-height: 2.625rem; }
+    #net-status:not(.alert) .btn-close {
+      --bs-btn-close-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23adb5bd'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e");
+    }
+    .link-item .btn { min-width: 56px; }
+    #seg-title { font-size: 1rem; }
+    .player-fallback { color: #98a2b3; background: #14171f; border: 1px solid #262a33; border-radius: 8px; padding: 24px; text-align: center; }
+    #yt-player { width: 100%; height: 420px; background: #000; border-radius: 8px; }
+    #view-library h1, #view-video h1 { font-size: 1.25rem; }
+    #view-video h1, #view-video h2 { color: #fff; }
+    #view-video .form-label { color: #cfd6e4; }
+    #view-video .form-control {
+      background: #14171f; border-color: #333a47; color: #e8ecf3;
+    }
+    #view-video .form-control::placeholder { color: #98a2b3; }
+    #view-video .form-control:focus {
+      background: #14171f; border-color: #7c3aed; color: #fff;
+      box-shadow: 0 0 0 .2rem rgba(124, 58, 237, .25);
+    }
+    #view-video .form-control:disabled { background: #0d0f14; color: #98a2b3; }
+    #video-layers .video-block { background: #111; border: 1px solid #262a33; border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+    #video-layers .video-block-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+    #video-layers .video-block-head .vid-in { flex: 1.4; min-width: 200px; }
+    #video-layers .video-idx { color: #cfd6e4; font-weight: 700; }
+    #video-layers .seg-list .list-group-item { flex-wrap: wrap; background: #111; border-color: #262a33; color: #ddd; }
+    #video-layers .seg-list .list-group-item + .list-group-item { border-top: none; }
+    #view-video .btn-outline-primary { color: #6ea8fe; border-color: #6ea8fe; }
+    #view-video .btn-outline-primary:hover { background: #0d6efd; color: #fff; }
+    #view-video .btn-outline-secondary { color: #adb5bd; border-color: #495057; }
+    #view-video .btn-outline-danger { color: #ea868f; border-color: #ea868f; }
+    .player-time {
+      background: #14171f; color: #7ee787; border: 1px solid #262a33;
+      padding: 2px 12px; border-radius: 6px; font-size: 1.05rem; user-select: all;
+    }
+    .seg-scrubber {
+      background: #111; border: 1px solid #262a33; border-radius: 8px; padding: 8px 12px;
+    }
+    .seg-scrub-bound { font-size: 0.8rem; color: #98a2b3; background: transparent; padding: 0; }
+    #seg-scrub-label { color: #cfd6e4; font-weight: 500; }
+    .seg-scrub-range {
+      -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px;
+      background: #2b3140; outline: none; touch-action: none; accent-color: #7c3aed; cursor: pointer;
+    }
+    .seg-scrub-range::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 22px; height: 22px; border-radius: 50%;
+      background: #7c3aed; border: 2px solid #e8ecf3; box-shadow: 0 1px 4px rgba(0,0,0,.45);
+    }
+    .seg-scrub-range::-moz-range-thumb {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: #7c3aed; border: 2px solid #e8ecf3; box-shadow: 0 1px 4px rgba(0,0,0,.45);
+    }
+    #view-library h1 { color: #fff; }
+    #view-library .form-control { background: #14171f; border-color: #333a47; color: #e8ecf3; }
+    #view-library .form-control::placeholder { color: #98a2b3; }
+    #view-library .form-control:focus {
+      background: #14171f; border-color: #7c3aed; color: #fff;
+      box-shadow: 0 0 0 .2rem rgba(124, 58, 237, .25);
+    }
+    #lib-list .link-item {
+      background: #111; border-color: #262a33; color: #ddd;
+      padding: 0.8rem 1rem; transition: border-color .15s ease, background-color .15s ease;
+    }
+    #lib-list .link-item:hover { background: #151821; border-color: #3a4152; }
+    #lib-list .link-note { margin-top: 2px; line-height: 1.4; }
+    #view-library .btn-outline-secondary { color: #adb5bd; border-color: #495057; }
+    #view-library .btn-outline-secondary:hover { background: #495057; color: #fff; }
+    #view-play { max-width: 860px; margin: 0 auto; padding: 1.25rem 1rem; }
+    #view-play h2 { color: #fff; text-align: center; margin-bottom: 0.5rem; font-size: 1.4rem; }
+    #view-play .play-note {
+      max-width: 640px; margin: 0 auto 1rem; color: #cfd6e4;
+      font-size: 0.94rem; line-height: 1.55; white-space: pre-wrap; text-align: center;
+    }
+    #view-play .play-title-dim { color: #cfd6e4; text-align: center; }
+    #play-player { width: 100%; height: 460px; background: #000; position: relative; border-radius: 8px; overflow: hidden; }
+    #play-player .ks-transition {
+      position: absolute; inset: 0; background: #000; opacity: 0;
+      transition: opacity .22s ease; pointer-events: none;
+    }
+    #play-all-btn {
+      background: #7c3aed; color: #fff; border: none; border-radius: 8px;
+      font-size: 1.35rem; font-weight: 700; padding: 10px 30px; line-height: 1.2;
+      display: block; margin: 14px auto; cursor: pointer;
+    }
+    #play-all-btn:hover { background: #6d28d9; }
+    #play-all-btn:disabled { background: #46297e; opacity: .55; cursor: default; }
+    #play-import-btn {
+      background: #3d4759; color: #fff; border: none; border-radius: 6px;
+      font-size: .95rem; font-weight: 600; padding: 7px 18px; display: block;
+      margin: 8px auto 0;
+    }
+    #play-import-btn:hover { background: #4c586e; }
+    #play-import-btn.imported { background: #1f7a4d; }
+    #play-import-btn.imported:hover { background: #23915c; }
+    #clip-list { max-width: 640px; margin: 12px auto 48px; }
+    #clip-list .segment-item {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #111; color: #ddd; border: 1px solid #262a33; border-radius: 8px;
+      padding: 10px 16px; margin: 6px 0; transition: border-color .15s ease, background-color .15s ease;
+    }
+    #clip-list .segment-item:hover { background: #151821; border-color: #3a4152; }
+    #view-play .btn-outline-primary { color: #6ea8fe; border-color: #6ea8fe; }
+    #view-play .btn-outline-primary:hover { background: #0d6efd; color: #fff; border-color: #0d6efd; }
+    #play-status { color: #9ad1a0; text-align: center; min-height: 1.5rem; }
+    body.onboarding { background: #10131a; }
+    #view-onboarding { max-width: 540px; margin: 8vh auto 0; padding: 0 1rem; }
+    #view-onboarding .card { background: #fff; }
+    #ob-phrase {
+      font-size: 1.05rem; background: #f1f3f9; border-radius: 8px;
+      padding: 14px; line-height: 2; word-spacing: .35em; user-select: all;
+    }
+    .error-box { color: #b02a37; background: #fdecee; border: 1px solid #f5c2c7; border-radius: 8px; padding: 16px; }
+    footer { color: #cfd6e4; font-size: .85rem; }
+    code.fp { background: rgba(255,255,255,.08); color: #cfd6e4; padding: 2px 8px; border-radius: 6px; cursor: default; }
+
+    body.theme-light { background: #f5f7fb; color: #1f2430; --bs-secondary-color: #5b6475; }
+    body.theme-light.onboarding { background: #eef1f7; }
+    body.theme-light .navbar { background: #fff; border-bottom: 1px solid #dfe4ee; }
+    body.theme-light .navbar-brand { color: #14171f; }
+    body.theme-light .navbar .nav-link,
+    body.theme-light .navbar .btn-outline-light { color: #2b303a; border-color: #cfd6e4; }
+    body.theme-light .navbar .nav-link:hover,
+    body.theme-light .navbar .btn-outline-light:hover { background: #eef1f7; color: #111; border-color: #b7c0d1; }
+    body.theme-light code.fp { background: rgba(15, 23, 42, .07); color: #1f2430; }
+    body.theme-light .navbar .dropdown-menu {
+      background: #fff; border-color: #dfe4ee; box-shadow: 0 10px 28px rgba(15, 23, 42, .12);
+    }
+    body.theme-light .navbar .dropdown-header { color: #6c757d; }
+    body.theme-light .navbar .dropdown-divider { border-top-color: #e9ecef; }
+    body.theme-light .navbar .dropdown-item { color: #212529; }
+    body.theme-light .navbar .dropdown-item:hover,
+    body.theme-light .navbar .dropdown-item:focus { background: #f1f3f9; color: #111; }
+    body.theme-light .navbar .dropdown-item.text-danger { color: #dc3545 !important; }
+    body.theme-light .navbar .dropdown-item.text-danger:hover { background: #fdecee; color: #b02a37 !important; }
+    body.theme-light .navbar .dropdown-item .text-muted { color: #6c757d !important; }
+    body.theme-light .modal-content { background: #fff; color: #212529; border-color: #dfe4ee; }
+    body.theme-light .modal-header { border-bottom-color: #dee2e6; }
+    body.theme-light .modal-footer { border-top-color: #dee2e6; }
+    body.theme-light .modal-content .btn-close { filter: none; }
+    body.theme-light .modal-content .text-muted { color: #6c757d !important; }
+    body.theme-light .modal-content .form-control { background: #fff; border-color: #ced4da; color: #212529; }
+    body.theme-light .modal-content .form-control::placeholder { color: #6c757d; }
+    body.theme-light .modal-content .form-control:focus { background: #fff; border-color: #7c3aed; color: #111; }
+    body.theme-light .modal-content code { color: #6d28d9; }
+    body.theme-light #mission-modal .modal-body { color: #2b303a; }
+    body.theme-light #phrase-text { background: #f1f3f9; color: #1f2430; border-color: #dfe4ee; }
+    body.theme-light #net-status:not(.alert) .btn-close { --bs-btn-close-bg: initial; }
+    body.theme-light #view-library h1,
+    body.theme-light #view-video h1,
+    body.theme-light #view-video h2,
+    body.theme-light #view-play h2 { color: #14171f; }
+    body.theme-light #view-play .btn-outline-primary { color: #0d6efd; border-color: #0d6efd; }
+    body.theme-light #view-play .btn-outline-primary:hover { background: #0d6efd; color: #fff; }
+    body.theme-light #view-video .form-label,
+    body.theme-light #video-layers .video-idx { color: #2b303a; }
+    body.theme-light #view-library .form-control,
+    body.theme-light #view-video .form-control { background: #fff; border-color: #ced4da; color: #212529; }
+    body.theme-light #view-library .form-control::placeholder,
+    body.theme-light #view-video .form-control::placeholder { color: #6c757d; }
+    body.theme-light #view-library .form-control:focus,
+    body.theme-light #view-video .form-control:focus { background: #fff; border-color: #7c3aed; color: #111; }
+    body.theme-light #view-video .form-control:disabled { background: #eef1f7; color: #6c757d; }
+    body.theme-light #lib-list .link-item,
+    body.theme-light #video-layers .video-block,
+    body.theme-light #video-layers .seg-list .list-group-item,
+    body.theme-light #clip-list .segment-item { background: #fff; border-color: #dfe4ee; color: #212529; }
+    body.theme-light #lib-list .link-item:hover,
+    body.theme-light #clip-list .segment-item:hover { background: #f8f9fc; border-color: #c5cedf; }
+    body.theme-light #view-library .btn-outline-secondary,
+    body.theme-light #view-video .btn-outline-secondary { color: #495057; border-color: #ced4da; }
+    body.theme-light #view-library .btn-outline-secondary:hover { background: #e9ecef; color: #212529; }
+    body.theme-light #view-video .btn-outline-primary { color: #0d6efd; border-color: #0d6efd; }
+    body.theme-light #view-video .btn-outline-danger { color: #dc3545; border-color: #dc3545; }
+    body.theme-light #view-video .btn-outline-light { color: #2b303a; border-color: #ced4da; }
+    body.theme-light #view-video .btn-outline-light:hover { background: #e9ecef; color: #111; }
+    body.theme-light .player-time { background: #eef6f0; color: #19692c; border-color: #c7e5cf; }
+    body.theme-light .seg-scrubber { background: #fff; border-color: #dfe4ee; }
+    body.theme-light .seg-scrub-bound { color: #5b6475; }
+    body.theme-light #seg-scrub-label { color: #2b303a; }
+    body.theme-light .seg-scrub-range { background: #dfe4ee; }
+    body.theme-light .seg-scrub-range::-webkit-slider-thumb { border-color: #fff; }
+    body.theme-light .seg-scrub-range::-moz-range-thumb { border-color: #fff; }
+    body.theme-light .player-fallback { background: #eef1f7; border-color: #dfe4ee; color: #5b6475; }
+    body.theme-light #view-play .play-note,
+    body.theme-light #view-play .play-title-dim { color: #4b5565; }
+    body.theme-light #play-status { color: #1e7e34; }
+    body.theme-light footer { color: #5b6475; }
+
+    @media (max-width: 575.98px) {
+      .seg-row .seg-name { flex: 0 0 100% !important; min-width: 0 !important; }
+      .seg-row > button { flex: 0 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-dark" id="nav" hidden>
+    <div class="container">
+      <a class="navbar-brand" href="#/">🎯 KeySlots</a>
+      <div class="d-flex align-items-center gap-2">
+        <a class="btn btn-outline-light btn-sm" href="#/">My Slots</a>
+        <button class="btn btn-outline-light btn-sm" id="btn-add-story">+ Add slots</button>
+        <a class="btn btn-outline-light btn-sm" id="keychip" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false"></a>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="keychip">
+          <li><h6 class="dropdown-header">Seed &amp; backup</h6></li>
+          <li><button class="dropdown-item" id="dd-phrase">👁 Show my seed</button></li>
+          <li><button class="dropdown-item" id="dd-enterkey">🔁 Enter my seed</button></li>
+          <li><button class="dropdown-item" id="dd-backup-dl">⬇ Download backup <small class="text-muted">(unencrypted!)</small></button></li>
+          <li><button class="dropdown-item" id="dd-backup-dl-enc">🔒 Download encrypted backup</button></li>
+          <li><button class="dropdown-item" id="dd-backup-restore">⬆ Restore from backup</button></li>
+          <li><button class="dropdown-item text-danger" id="dd-newkey">🔑 Create a new seed</button></li>
+          <li><h6 class="dropdown-header" style="margin-top:6px">Network</h6></li>
+          <li><button class="dropdown-item" id="dd-relays">⚙ Relays</button></li>
+          <li><h6 class="dropdown-header" style="margin-top:6px">Info</h6></li>
+          <li><button class="dropdown-item" id="dd-theme">🌓 Theme: Auto</button></li>
+          <li><button class="dropdown-item" id="dd-mission">📖 Keyslots mission</button></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><button class="dropdown-item" id="dd-donate">💛 Donate</button></li>
+        </ul>
+        <input type="file" id="backup-file" accept="application/json,.json" hidden>
+      </div>
+    </div>
+  </nav>
+
+  <div id="view-onboarding" hidden>
+    <div class="card shadow">
+      <div class="card-body p-4">
+        <h1 class="h3 mb-1">🎯 KeySlots</h1>
+        <p class="text-muted mb-3">No accounts, no servers knowing you. Your <strong>12-word phrase</strong> is your
+          identity and the key to your library — on any device, forever. Keep it safe:
+          there is no reset.</p>
+        <div class="d-flex gap-2 mb-3">
+          <button class="btn btn-purple" id="ob-create">✨ Create my seed</button>
+          <button class="btn btn-outline-secondary" id="ob-have">I already have a phrase</button>
+        </div>
+        <div id="ob-phrase-box" hidden>
+          <div id="ob-phrase" class="mb-2"></div>
+          <button class="btn btn-sm btn-outline-secondary mb-2" id="ob-copy">Copy</button>
+          <div class="alert alert-warning py-2 small">
+            ⚠ Write these words down (or save them somewhere only you can read).
+            Anyone with them can use <em>your</em> identity; without them your library is gone.
+          </div>
+          <button class="btn btn-purple w-100" id="ob-continue">I saved my phrase — continue</button>
+        </div>
+        <div id="ob-enter-box" hidden>
+          <textarea id="ob-phrase-input" class="form-control mb-2" rows="2"
+            placeholder="your 12 words, space-separated"></textarea>
+          <div id="ob-error" class="text-danger small mb-2" role="alert"></div>
+          <button class="btn btn-purple w-100" id="ob-use">Use this phrase</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="statusbar" hidden>
+    <div class="net-status d-flex align-items-start gap-2" id="net-status" role="status">
+      <span id="net-status-text" class="flex-grow-1"></span>
+      <button type="button" class="btn-close" id="net-status-close" aria-label="Close message" hidden></button>
+    </div>
+  </div>
+
+  <div class="container py-4" id="view-library" hidden>
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+      <h1 class="h3 mb-0">Your Slots</h1>
+    </div>
+    <div class="row g-3 mb-3">
+      <div class="col-md-5">
+        <input type="search" id="lib-search" class="form-control" placeholder="🔍 Search your saved links…">
+      </div>
+      <div class="col-md-7 d-flex gap-2">
+        <input type="text" id="open-link" class="form-control"
+          placeholder="…or open a shared link (id or url) someone sent you">
+        <button class="btn btn-primary text-nowrap" id="open-link-btn">Open</button>
+      </div>
+    </div>
+    <ul class="list-group" id="lib-list"></ul>
+    <div id="lib-empty" class="alert alert-secondary mt-2" hidden>
+      <strong>Bring me your slots ;)</strong><br>
+      <span class="small">Nothing saved yet. <strong>+ Add slots</strong> (a YouTube link, cut the good parts) or <strong>open a shared link</strong>.</span>
+    </div>
+    <p id="lib-nomatch" class="text-muted" hidden>No matches.</p>
+
+  </div>
+
+  <div class="container py-4" id="view-video" hidden>
+    <div id="video-ui" style="display:none">
+      <div class="mx-auto" style="max-width: 1000px;">
+        <div id="yt-player"></div>
+        <div class="d-flex align-items-center gap-2 mt-2 flex-wrap">
+          <code class="player-time" id="player-time">—</code>
+          <button class="btn btn-sm btn-outline-light" id="player-time-copy" type="button"
+            title="Copy the current time as seconds (paste it into a start/end field)">⧉ copy</button>
+          <button class="btn btn-sm btn-outline-light" id="player-time-set" type="button"
+            title="Put the current player time into the last clicked start or end field">↙ set</button>
+        </div>
+        <div id="seg-scrubber" class="seg-scrubber mt-2" hidden>
+          <div class="d-flex align-items-center justify-content-between gap-2 small mb-1">
+            <span id="seg-scrub-label" class="text-truncate"></span>
+            <span class="d-flex gap-1 text-nowrap">
+              <button class="btn btn-sm btn-outline-light py-0 px-2" id="seg-nudge-back" type="button"
+                title="Step player back 0.5 s">−0.5s</button>
+              <button class="btn btn-sm btn-outline-light py-0 px-2" id="seg-nudge-fwd" type="button"
+                title="Step player forward 0.5 s">+0.5s</button>
+            </span>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <code id="seg-scrub-start" class="seg-scrub-bound">0s</code>
+            <input type="range" id="seg-scrub-range" class="seg-scrub-range flex-grow-1"
+              min="0" max="10" step="0.1" value="0" aria-label="Active segment timeline">
+            <code id="seg-scrub-end" class="seg-scrub-bound">10s</code>
+          </div>
+        </div>
+        <div class="mt-4">
+          <label for="seg-title" class="form-label">Title</label>
+          <input type="text" id="seg-title" class="form-control mb-2"
+            placeholder="A title (defaults to the first video’s)">
+          <div class="d-flex align-items-center justify-content-between gap-2">
+            <label for="seg-note" class="form-label small text-muted mb-1">Note</label>
+            <div class="form-check form-check-inline m-0">
+              <input class="form-check-input" type="checkbox" id="seg-note-public">
+              <label class="form-check-label small text-muted" for="seg-note-public"
+                title="Unchecked (the default): the note stays private — stored only in your encrypted library, never sent to the public link. Checked: it is published with the link (previously published revisions stay in public history)">🌐 Publish note</label>
+            </div>
+          </div>
+          <textarea id="seg-note" class="form-control form-control-sm mb-3" rows="2"
+            placeholder="Your ideas about these slots (private — check 🌐 Publish note to share it with the link)"></textarea>
+          <div id="video-layers"></div>
+          <button class="btn btn-sm btn-outline-primary mt-2" id="btn-add-video-layer">+ Add video</button>
+          <div class="d-flex gap-2 mt-3" id="editor-actions">
+            <button class="btn btn-purple" id="btn-save">💾 Save</button>
+            <button class="btn btn-primary" id="btn-publish" hidden>🌐 Publish</button>
+            <button class="btn btn-outline-danger" id="btn-unpublish" hidden>🙈 Delete public link</button>
+          </div>
+          <div id="link-box" class="alert alert-success mt-3 flex-wrap align-items-center gap-2" style="display:none">
+            <div class="flex-grow-1">
+              <div class="small fw-bold">Your link:</div>
+              <a href="#" id="link-anchor" class="link-break"></a>
+            </div>
+            <button class="btn btn-sm btn-outline-dark" id="btn-copy-link"
+              title="Fixed by proof-of-work + your seed — only you (the seed in the link) can update it">📋 Copy</button>
+          </div>
+          <div id="save-status" class="alert gap-2 align-items-start mt-3" style="display:none">
+            <span id="save-status-text" class="flex-grow-1"></span>
+            <button type="button" class="btn-close" id="save-status-close" aria-label="Close message" hidden></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-play" hidden>
+    <h2 id="play-title">Press Start to Begin</h2>
+    <p id="play-note" class="play-note" hidden></p>
+    <div id="play-player"></div>
+    <div id="play-scrubber" class="seg-scrubber mt-2" hidden>
+      <div class="d-flex align-items-center justify-content-between gap-2 small mb-1">
+        <span id="play-scrub-label" class="text-truncate"></span>
+        <span class="d-flex gap-1 text-nowrap">
+          <button class="btn btn-sm btn-outline-light py-0 px-2" id="play-nudge-back" type="button"
+            title="Jump back 0.5 s">−0.5s</button>
+          <button class="btn btn-sm btn-outline-light py-0 px-2" id="play-nudge-fwd" type="button"
+            title="Jump forward 0.5 s">+0.5s</button>
+        </span>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <code id="play-scrub-start" class="seg-scrub-bound">0s</code>
+        <input type="range" id="play-scrub-range" class="seg-scrub-range flex-grow-1"
+          min="0" max="10" step="0.1" value="0" aria-label="Current segment timeline">
+        <code id="play-scrub-end" class="seg-scrub-bound">10s</code>
+      </div>
+    </div>
+    <button id="play-all-btn" disabled title="Play all" aria-label="Play all">▶</button>
+    <button id="play-import-btn" hidden>⬇ Import to my slots</button>
+    <div id="clip-list"></div>
+    <div id="play-status"></div>
+  </div>
+
+  <div class="modal" id="delete-modal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Confirm Delete</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Are you sure you want to delete <strong id="delete-target"></strong>?</p>
+          <p class="small text-muted" id="delete-note"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger" id="delete-confirm">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="relays-modal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">⚙ Relays (network)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted mb-2">
+            Relays are small public servers anyone can run. They store your shared links and an
+            <strong>encrypted</strong> copy of your library (they can't read it). A page served from
+            this deployment always uses <strong>its own relay</strong> (same origin — pinned above,
+            not editable); <code>relays.json</code> on this site adds more, and relays added below
+            are merged with it and remembered on this device.
+          </p>
+          <div class="small text-muted mb-2" id="net-auto"></div>
+          <div class="small mb-1" id="net-origin" hidden></div>
+          <label for="net-relays" class="form-label">More relays <span class="text-muted">(one per line)</span></label>
+          <textarea id="net-relays" class="form-control form-control-sm mb-1" rows="3"
+            placeholder="one relay per line, e.g. ws://localhost:4500"></textarea>
+          <div class="small text-muted mb-2" id="relay-protocol-hint"></div>
+          <div class="small" id="relays-status" role="status"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-sync">⇅ Sync now</button>
+          <button type="button" class="btn btn-purple btn-sm" id="relays-done" data-bs-dismiss="modal">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="mission-modal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">📖 Keyslots mission</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>KeySlots is about a fusion of old and new. Closing a loop.</p>
+          <p>We spend more time watching videos, or listening to them in the background like podcasts, than reading books.</p>
+          <p>But sometimes we want to take a note and share an insight about what we heard or saw with a friend. Or with everybody. To scream it out. We want to add our own text. To remember, to reflect.</p>
+          <p>KeySlots is a library of such textual meta-information. Key segments (<em>slots</em>) of a video, or a sequence of them, annotated by you. For yourself or for somebody else.</p>
+          <p>You might think of it as a simple video clipping tool with notes. All you add is you, and you steal nothing. The original videos remain intact. If they ever disappear, your addition stays hanging on a black screen. Figuratively.</p>
+          <p>KeySlots is private — very private. There is no account, no login, and no password reset: only you hold your 12-word seed (keep a written copy or an encrypted backup). It borrows ideas from cryptography and decentralised networks without any coins, any monetary burden. To use KeySlots, you just need your key! &#128578;</p>
+          <p>It is also built for the long run: your private notes and library are end-to-end encrypted before they ever leave your browser, and both your links and the relay network are already quantum-ready using modern post-quantum signatures from day one.</p>
+          <p>If you share a public link, anyone, who has the link, can open it. Yet it remains pseudonymous. It is tied to your seed, not to you, and you can keep as many seeds as you like.</p>
+          <p>Why pseudonymous? Because anyone, even an observer, can run a relay and spy on network traffic. If strong anonymity matters to you, connect to <code>keyslots.app</code> over Tor or a VPN. We welcome privacy-preserving traffic as long as it is not abusive.</p>
+          <p>KeySlots does not live on a single central server. Shared links and encrypted vaults are stored on small public relays anyone can run. We run the default relay. If you like KeySlots, you can run one too.</p>
+          <p>The plan is for KeySlots to remain free for everybody! KeySlots is about giving, not taking. If you want to give back, you can donate. &#x2764;</p>
+          <hr class="my-3">
+          <p class="small mb-1">
+            Read the full story behind the project in
+            <a href="https://github.com/keyslots/keyslots/blob/main/STORY.md" target="_blank" rel="noopener noreferrer">STORY.md</a>
+            or inspect the open-source code at
+            <a href="https://github.com/keyslots/keyslots" target="_blank" rel="noopener noreferrer">github.com/keyslots/keyslots</a>.
+          </p>
+          <p class="small text-muted mb-0">
+            Questions, feedback, want to add your relay to the network, or just say hello? Write to
+            <a href="mailto:support@keyslots.app">support@keyslots.app</a>.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-purple btn-sm" data-bs-dismiss="modal">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="enterkey-modal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Enter my seed</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted">Paste a 12-word phrase to use it as this device's seed — for example the one
+            you wrote down before, to get your library back (the vault on the relays is keyed by it).
+            Local records stay on this device either way; they keep their original author.</p>
+          <textarea id="enterkey-phrase" class="form-control mb-2" rows="2"
+            placeholder="your 12 words, space-separated"></textarea>
+          <div id="enterkey-error" class="text-danger small mb-2" role="alert"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary" id="enterkey-use">Use this seed</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="phrase-modal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Your phrase (your seed)</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="phrase-text"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary" id="dd-phrase-copy">Copy phrase</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="backup-enc-modal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">🔒 Encrypted backup</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted mb-2">Choose a passphrase to encrypt your backup file (AES-256-GCM) so it can be stored safely in cloud drive or email. Without this passphrase the file cannot be restored.</p>
+          <input type="password" id="backup-enc-pass" class="form-control mb-2" placeholder="Passphrase" autocomplete="new-password">
+          <input type="password" id="backup-enc-pass2" class="form-control mb-2" placeholder="Confirm passphrase" autocomplete="new-password">
+          <div id="backup-enc-error" class="text-danger small" role="alert"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-purple btn-sm" id="backup-enc-go">Download encrypted</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="backup-dec-modal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">🔓 Unlock encrypted backup</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted mb-2">This backup file is encrypted. Enter its passphrase to decrypt and restore it.</p>
+          <input type="password" id="backup-dec-pass" class="form-control mb-2" placeholder="Passphrase" autocomplete="current-password">
+          <div id="backup-dec-error" class="text-danger small" role="alert"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-purple btn-sm" id="backup-dec-go">Unlock &amp; restore</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="donate-modal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">💛 Donate</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted mb-3">If KeySlots is useful to you, a donation keeps it going. No account, no tracking — pick what suits you.</p>
+          <div class="mb-3" id="donate-paypal-row" hidden>
+            <div class="fw-bold mb-1">PayPal</div>
+            <div id="donate-paypal-link-wrap" hidden>
+              <div class="d-flex align-items-center gap-2 flex-wrap">
+                <a id="donate-paypal-link" href="#" target="_blank" rel="noopener noreferrer" class="link-break"></a>
+                <button class="btn btn-sm btn-outline-secondary" id="donate-paypal-copy" type="button">📋</button>
+              </div>
+            </div>
+            <div id="donate-paypal-btn" hidden></div>
+            <div id="donate-paypal-note" class="small text-muted mt-2" hidden></div>
+          </div>
+          <div id="donate-btc-row" hidden>
+            <div class="fw-bold mb-1">Bitcoin</div>
+            <div class="d-flex align-items-center gap-3 flex-wrap">
+              <div id="donate-btc-qr" class="d-inline-block flex-shrink-0" style="width:152px;height:152px;padding:6px;background:#fff;border:1px solid #dee2e6;border-radius:8px"></div>
+              <div class="d-flex flex-column gap-2">
+                <code id="donate-btc-addr" class="link-break" style="user-select:all"></code>
+                <button class="btn btn-sm btn-outline-secondary" id="donate-btc-copy" type="button">📋 Copy address</button>
+              </div>
+            </div>
+          </div>
+          <div id="donate-empty" class="alert alert-secondary py-2 small" hidden>
+            No donation addresses are configured on this deployment yet.
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal" id="link-qr-modal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">📷 QR code</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted mb-3">Scan it with a phone camera — the link opens in the phone's browser.</p>
+          <div class="d-flex align-items-center gap-3 flex-wrap">
+            <div id="link-qr" class="d-inline-block flex-shrink-0" style="width:152px;height:152px;padding:6px;background:#fff;border:1px solid #dee2e6;border-radius:8px"></div>
+            <div class="d-flex flex-column gap-2 flex-grow-1">
+              <code id="link-qr-url" class="link-break" style="user-select:all"></code>
+              <button class="btn btn-sm btn-outline-secondary" id="link-qr-copy" type="button">📋 Copy link</button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="py-4 text-center" id="footer" hidden>
+    KeySlots — your links live on relays you (or anyone) run; your key never leaves this device.
+  </footer>
+
+  <script src="./vendor/bootstrap.bundle.min.js"></script>
+  <script>
+    window.__keyslotsWatchdog = setTimeout(function () {
+      if (window.__keyslotsBooted) return
+      var b = document.createElement('div')
+      b.innerHTML =
+        '<div class="alert alert-warning" style="max-width:720px;margin:48px auto">' +
+        '<strong>KeySlots didn’t start.</strong> The app bundle (<code>dist/app.js</code>) ' +
+        'failed to load or errored before booting.<br>' +
+        'If you cloned the repo, build it first:<br>' +
+        '<code>cd app &amp;&amp; npm install &amp;&amp; npm run build</code></div>'
+      document.body.insertBefore(b, document.body.firstChild)
+    }, 4000)
+  </script>
+  <script src="./dist/app.js"></script>
+</body>
+</html>
