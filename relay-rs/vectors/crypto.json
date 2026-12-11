@@ -1,0 +1,24 @@
+{
+ "hash": "0082454b52eabcfb",
+ "password": "keyslots-obf-v1:0082454b52eabcfb",
+ "salt": "keyslots-obf-salt",
+ "iterations": 1500,
+ "key": "ef54041e846dc7ee4dcd3b459e14a0b7f058f6cc5c9d928e0c04555f793b27c4",
+ "samples": [
+  {
+   "nonce": "mio2sx+gXmgJNc1d",
+   "plaintext": "{\"type\":\"group\",\"title\":\"crypto vector one\",\"videoId\":\"v1\",\"segments\":[],\"author\":\"aaaaaaaaaaaaaaaa\",\"createdTs\":1,\"updatedTs\":1}",
+   "ciphertext": "8YTC2PQsk2BQkZWdSCr077ffBtu1jZvkwTlEA84XJtGLtk8RqqRweHjhc7Uq+32F/TTR/Q6xHl5NPiDA+6XyQ0iNqey2lfi65/REXAP56Jws2hH4Mu37GbZtPL6Jp6tZ/7pAtlFUXTLMn0fU6Ikf2EC+0bPYAQkV8wJHcFWmF1acSssgnHnxmZK/Wo0rtYvGig=="
+  },
+  {
+   "nonce": "45iGTRC53h9orDQq",
+   "plaintext": "{\"type\":\"story\",\"title\":\"crypto vector ünïcode ✓\",\"items\":[],\"author\":\"bbbbbbbbbbbbbbbb\",\"createdTs\":2,\"updatedTs\":2}",
+   "ciphertext": "Z3a8SinxHFWPY6PFyBeI6Aaqt/cfHOUSDCiDZKD22IYMsnmwOghDZ5Tu5jYnomzVGNDk0KK+N+sm9nzQOJ+7XBOJ4MkI/CvnWdl/qS/vegfJbefqp0YJ0DK2RsW6AE8Frg5ZAF1ir2mm9ml6FgVr4ZaSbtVcSjL7792RSwEn+3kJm6riOgEoKxU="
+  },
+  {
+   "nonce": "AtlgimuFxvXmBO+P",
+   "plaintext": "{\"type\":\"tombstone\",\"author\":\"cccccccccccccccc\",\"createdTs\":3,\"updatedTs\":3}",
+   "ciphertext": "osMQR8UCnaKox68wcsLLsgD5B3eOvY/DZIv4GOWERlpxPGCjuq20uTQLozIHEP2AqQffbmW5WEtfF7DO3CnJlqp4hGMDTure0q/XtDZUCXKhJtLBdXbL+rpFigE="
+  }
+ ]
+}

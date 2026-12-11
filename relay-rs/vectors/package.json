@@ -1,0 +1,16 @@
+{
+  "name": "keyslots-relay-vectors",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Cross-language test vector generator for the keyslots relays (Node + Rust)",
+  "scripts": {
+    "generate": "node generate.mjs"
+  },
+  "dependencies": {
+    "@noble/ed25519": "^3.2.0",
+    "@noble/hashes": "^2.4.0",
+    "@noble/post-quantum": "^0.7.1",
+    "yjs": "^13.6.33"
+  }
+}

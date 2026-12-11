@@ -1,0 +1,24 @@
+{
+  "name": "keyslots-relay",
+  "version": "0.1.0",
+  "license": "MPL-2.0",
+  "type": "module",
+  "description": "The keyslots validating star: per-room Yjs store with authorship checks, PoW, tombstones, and relay mesh",
+  "bin": {
+    "keyslots-relay": "src/relay.mjs"
+  },
+  "scripts": {
+    "start": "node src/relay.mjs",
+    "test": "node test/star.mjs && node test/multi.mjs && node test/mesh.mjs && node test/join.mjs && node test/standing.mjs",
+    "test:star": "node test/star.mjs",
+    "test:multi": "node test/multi.mjs",
+    "test:mesh": "node test/mesh.mjs"
+  },
+  "dependencies": {
+    "@noble/ed25519": "^3.2.0",
+    "@noble/hashes": "^2.4.0",
+    "@noble/post-quantum": "^0.7.1",
+    "ws": "^8.18.0",
+    "yjs": "^13.6.33"
+  }
+}

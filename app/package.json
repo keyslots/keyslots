@@ -1,0 +1,24 @@
+{
+  "name": "keyslots-app",
+  "version": "0.1.0",
+  "license": "MPL-2.0",
+  "type": "module",
+  "description": "Stage 0 local-first keyslots: groups + stories in your browser, CRDT-ready record model",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node src/test/model.test.mjs"
+  },
+  "dependencies": {
+    "@noble/ed25519": "^3.2.0",
+    "@noble/hashes": "^2.4.0",
+    "@noble/post-quantum": "^0.7.1",
+    "@scure/bip39": "^2.4.0",
+    "qrcode-generator": "^2.0.4",
+    "yjs": "^13.6.33"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "jsqr": "^1.4.0",
+    "playwright-core": "^1.64.1"
+  }
+}
